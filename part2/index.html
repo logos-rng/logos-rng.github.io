@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>로고스의 난수 — 2부 인터랙티브 MUD</title>
+<meta name="description" content="윤서는 이미 이 세상에 없거든 — 지하 성전에서 멈춘 카운트다운, 전국에 뿌려진 얼굴, 새벽 네 시의 쪽지. 《로고스의 난수》 2부 6장을 선택으로 걷는 인터랙티브 텍스트 게임. 엔딩 7종." />
+<meta name="theme-color" content="#050810" />
+<meta name="color-scheme" content="dark" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="로고스의 난수 — 2부 인터랙티브 MUD" />
+<meta property="og:description" content="멈춘 숫자 하나가, 전국의 이름을 깨웠다. 6장·엔딩 7종의 선택형 텍스트 게임." />
+<meta property="og:site_name" content="심야 SF 도서관" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050a10'/%3E%3Ctext x='32' y='45' font-family='monospace' font-size='32' fill='%2338bdf8' text-anchor='middle'%3E%CE%9B%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="style.css?v=1" />
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <p class="kicker">심야 SF 도서관 · 인터랙티브</p>
+    <h1>로고스의 난수 <em>PART 2 · MUD</em></h1>
+    <p class="sub">멈춘 숫자 하나가, 전국의 이름을 깨웠다. <b>7장부터 12장까지</b>, 당신의 선택으로.</p>
+  </header>
+
+  <div class="layout">
+    <main class="game" id="game">
+      <div class="bar">
+        <div class="brand"><span class="dot" aria-hidden="true"></span>LOGOS_RNG // INTERACTIVE MUD</div>
+        <div class="lang">2부 · 사지로 내몰린 밤</div>
+      </div>
+
+      <div class="chapters" id="lm-chapters" aria-hidden="true"></div>
+
+      <div class="status">
+        <span class="item pov">시점 <b id="lm-pov">—</b></span>
+        <span class="item">신뢰 <span class="meter trust" aria-hidden="true"><i id="lm-trust-bar"></i></span> <b id="lm-trust">50%</b></span>
+        <span class="item" id="lm-risk-item">위험 <span class="meter risk" aria-hidden="true"><i id="lm-risk-bar"></i></span> <b id="lm-risk">10%</b></span>
+        <span class="item clue">단서 <b id="lm-cluecount">0 / 17</b></span>
+      </div>
+
+      <div class="stage">
+        <div class="screen" id="lm-screen" aria-live="polite"></div>
+      </div>
+    </main>
+
+    <aside class="side">
+      <section class="panel" id="lm-clue-panel" aria-label="단서 노트">
+        <h2>단서 노트</h2>
+        <ul class="cluelist" id="lm-clues"></ul>
+        <p class="empty">아직 모은 단서가 없습니다. 선택에 따라 단서가 쌓이고, 마지막 장의 결말이 달라집니다.</p>
+      </section>
+
+      <section class="panel" aria-label="엔딩 수집">
+        <h2>엔딩 수집 <span id="lm-endcount">0 / 7</span></h2>
+        <ul class="endlist" id="lm-endlist"></ul>
+        <p class="side-note">찾은 엔딩은 이 브라우저에만 저장됩니다. 서버로 아무것도 보내지 않아요.</p>
+      </section>
+
+      <section class="panel" aria-label="작품 링크">
+        <h2>작품 링크</h2>
+        <nav class="navlinks">
+          <a href="https://www.youtube.com/@midnight_sf_lib" target="_blank" rel="noopener">▶ 유튜브 채널 <small>@midnight_sf_lib</small></a>
+          <a href="https://youtu.be/ITlOYVTMgqk" target="_blank" rel="noopener">🎞 2부 통합본 <small>youtu.be</small></a>
+          <a href="https://youtu.be/12F-ou1x5Bs" target="_blank" rel="noopener">🎞 1부 통합본 <small>youtu.be</small></a>
+          <a href="../" target="_blank" rel="noopener">🕹 1부 인터랙티브 <small>6장 · 7엔딩</small></a>
+          <a href="https://midnight-sf-lib.tistory.com/9" target="_blank" rel="noopener">📖 7화부터 읽기 <small>tistory</small></a>
+          <a href="https://midnight-sf-lib.tistory.com" target="_blank" rel="noopener">📚 소설 전체 <small>tistory</small></a>
+        </nav>
+      </section>
+    </aside>
+  </div>
+
+  <footer>
+    《로고스의 난수》 2부 · 사지로 내몰린 밤 — 인터랙티브 MUD · 엔딩 7종<br />
+    <a href="https://www.youtube.com/@midnight_sf_lib" target="_blank" rel="noopener">심야 SF 도서관</a> ·
+    <a href="https://midnight-sf-lib.tistory.com" target="_blank" rel="noopener">소설 원문</a> ·
+    <a href="../">1부 인터랙티브 MUD</a>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div style="max-width:680px;margin:24px auto;padding:16px;border:1px solid #334155;border-radius:12px;color:#cbd5e1">
+    이 게임은 자바스크립트가 필요합니다. 켜 주시면 2부 6장을 바로 시작할 수 있어요.
+  </div>
+</noscript>
+
+<script src="game.js?v=1"></script>
+</body>
+</html>
