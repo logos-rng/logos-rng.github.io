@@ -1153,7 +1153,7 @@
   }
 
   function renderStart() {
-    state.node = "start";
+    state = freshState();
     var saved = loadSave();
     var resume = saved && saved.node && saved.node !== "start" && NODES[saved.node] && !NODES[saved.node].ending ? saved : null;
     renderChapters(0);
