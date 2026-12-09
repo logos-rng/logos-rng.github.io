@@ -919,7 +919,7 @@
     /* ================= ENDINGS ================= */
 
     end_canon: {
-      ep: 6, tag: "[1부 엔딩] 정사 루트",
+      ep: 6, pov: "루카스 & 이안", tag: "[1부 엔딩] 정사 루트",
       ending: {
         id: "canon", type: "canon",
         badge: "정사 엔딩 · 1부 클리어",
@@ -929,7 +929,7 @@
     },
 
     end_h1: {
-      ep: 6, tag: "[히든 엔딩] 두 번째 문장",
+      ep: 6, pov: "루카스 & 이안", tag: "[히든 엔딩] 두 번째 문장",
       ending: {
         id: "h1", type: "hidden",
         badge: "히든 엔딩 · 두 번째 문장",
@@ -939,7 +939,7 @@
     },
 
     end_h2: {
-      ep: 2, tag: "[히든 엔딩] 비밀 연구",
+      ep: 2, pov: "이안 & 윤서", tag: "[히든 엔딩] 비밀 연구",
       ending: {
         id: "h2", type: "hidden",
         badge: "히든 엔딩 · 비밀 연구",
@@ -949,7 +949,7 @@
     },
 
     end_h3: {
-      ep: 5, tag: "[히든 엔딩] 대리인의 고백",
+      ep: 5, pov: "이안", tag: "[히든 엔딩] 대리인의 고백",
       ending: {
         id: "h3", type: "hidden",
         badge: "히든 엔딩 · 대리인의 고백",
@@ -959,7 +959,7 @@
     },
 
     end_b1: {
-      ep: 6, tag: "[배드 엔딩] 왕좌",
+      ep: 6, pov: "루카스 & 이안", tag: "[배드 엔딩] 왕좌",
       ending: {
         id: "b1", type: "bad",
         badge: "배드 엔딩 · 왕좌",
@@ -969,7 +969,7 @@
     },
 
     end_b2: {
-      ep: 6, tag: "[배드 엔딩] 잠입",
+      ep: 6, pov: "루카스", tag: "[배드 엔딩] 잠입",
       ending: {
         id: "b2", type: "bad",
         badge: "배드 엔딩 · 잠입",
@@ -979,7 +979,7 @@
     },
 
     end_b3: {
-      ep: 6, tag: "[배드 엔딩] 빈 왕좌",
+      ep: 6, pov: "이안", tag: "[배드 엔딩] 빈 왕좌",
       ending: {
         id: "b3", type: "bad",
         badge: "배드 엔딩 · 빈 왕좌",
@@ -1163,7 +1163,7 @@
     var saved = loadSave();
     var resume = saved && saved.node && saved.node !== "start" && NODES[saved.node] ? saved : null;
     var resumeEp = resume ? (NODES[resume.node].ep || 1) : 0;
-    var sceneCount = Object.keys(NODES).length;
+    var sceneCount = Object.keys(NODES).filter(function (k) { return !!NODES[k].html; }).length;
 
     var html = "" +
       "<div class=\"start\">" +
@@ -1248,8 +1248,8 @@
 
     var inner = "";
     if (node.ending) {
-      inner = renderEndingInner(node);
       recordEnding(node.ending.id);
+      inner = renderEndingInner(node);
       renderEndingList();
     } else {
       inner = "<div class=\"scene-tag\">" + esc(node.tag || "") + "</div>" +
