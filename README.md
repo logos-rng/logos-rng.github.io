@@ -3,9 +3,9 @@
 《로고스의 난수》 1부 **'신의 대리인'** (EP.01 ~ EP.06)을 직접 선택으로 걷는 인터랙티브 텍스트 게임입니다.
 6장 · 장면 80여 개 · 엔딩 7종(정사 1 · 히든 3 · 배드 3).
 
-- 플레이: https://yhong.github.io/logos-rng/
-- 1장부터: https://yhong.github.io/logos-rng/?ep=1
-- 6장(루카스 시점)부터: https://yhong.github.io/logos-rng/?ep=6
+- 플레이: https://logos-rng.github.io/
+- 1장부터: https://logos-rng.github.io/?ep=1
+- 6장(루카스 시점)부터: https://logos-rng.github.io/?ep=6
 
 ## 무엇이 있나
 
