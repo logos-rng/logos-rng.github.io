@@ -1154,14 +1154,13 @@
 
   function renderStart() {
     state.node = "start";
-    save();
+    var saved = loadSave();
+    var resume = saved && saved.node && saved.node !== "start" && NODES[saved.node] && !NODES[saved.node].ending ? saved : null;
     renderChapters(0);
     renderStatus({ pov: "—" });
     renderClues();
     renderEndingList();
 
-    var saved = loadSave();
-    var resume = saved && saved.node && saved.node !== "start" && NODES[saved.node] ? saved : null;
     var resumeEp = resume ? (NODES[resume.node].ep || 1) : 0;
     var sceneCount = Object.keys(NODES).filter(function (k) { return !!NODES[k].html; }).length;
 
