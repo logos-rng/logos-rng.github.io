@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>로고스의 난수 — 인터랙티브 MUD (1·2화)</title>
+<meta name="description" content="양자 난수에서 '나는 존재한다'를 해독한 개발자 이안. 《로고스의 난수》 1·2화를 직접 선택으로 걸어 보는 인터랙티브 텍스트 게임. 엔딩 6종(정사 2 · 히든 2 · 배드 2)." />
+<meta name="theme-color" content="#050810" />
+<meta name="color-scheme" content="dark" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="로고스의 난수 — 인터랙티브 MUD (1·2화)" />
+<meta property="og:description" content="양자 난수가 건넨 문장, “나는 존재한다.” 당신의 선택으로 1·2화를 직접 걸어 보세요. 엔딩 6종." />
+<meta property="og:site_name" content="심야 SF 도서관" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050a10'/%3E%3Ctext x='32' y='45' font-family='monospace' font-size='32' fill='%2338bdf8' text-anchor='middle'%3E%CE%9B%3C/text%3E%3C/svg%3E" />
+<style>
+  :root {
+    --bg: #050810;
+    --panel: #0b1120;
+    --panel-2: #0f172a;
+    --well: #070b14;
+    --line: #1e293b;
+    --line-2: #2a3958;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --dim: #64748b;
+    --accent: #38bdf8;
+    --accent-deep: #0284c7;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --violet: #a78bfa;
+    --red: #f87171;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1100px 520px at 50% -12%, rgba(2, 132, 199, 0.16), transparent 62%),
+      radial-gradient(760px 420px at 88% 8%, rgba(124, 58, 237, 0.10), transparent 65%),
+      var(--bg);
+    color: var(--text);
+    font-family: Pretendard, "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", system-ui, sans-serif;
+    line-height: 1.65;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+  a { color: var(--accent); }
+  ::selection { background: rgba(56, 189, 248, 0.3); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 22px 16px calc(48px + env(safe-area-inset-bottom));
+  }
+
+  /* ---------- hero ---------- */
+  .hero { padding: 6px 2px 18px; }
+  .kicker {
+    margin: 0 0 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .hero h1 {
+    margin: 0;
+    font-size: clamp(26px, 6vw, 40px);
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    font-weight: 800;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--dim);
+    font-weight: 600;
+    font-size: 0.52em;
+    letter-spacing: 0.12em;
+    margin-left: 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    vertical-align: middle;
+  }
+  .hero p.sub {
+    margin: 10px 0 0;
+    max-width: 620px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .hero p.sub b { color: #cbd5e1; font-weight: 700; }
+
+  /* ---------- layout ---------- */
+  .layout { display: grid; gap: 16px; }
+  @media (min-width: 900px) {
+    .layout { grid-template-columns: minmax(0, 1fr) 288px; align-items: start; }
+    .side { position: sticky; top: 18px; }
+  }
+
+  /* ---------- game frame ---------- */
+  .game {
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.9), rgba(11, 17, 32, 0.96));
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--line);
+    background: rgba(7, 11, 20, 0.55);
+  }
+  .brand {
+    display: flex; align-items: center; gap: 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px; letter-spacing: 0.06em; color: var(--accent); font-weight: 700;
+    white-space: nowrap;
+  }
+  .brand .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 10px rgba(52, 211, 153, 0.8);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+  .tabs { display: flex; gap: 6px; }
+  .tab {
+    appearance: none;
+    background: #1a2438; color: var(--muted);
+    border: 1px solid var(--line-2); border-radius: 999px;
+    padding: 6px 13px; font-size: 12px; font-weight: 700;
+    font-family: inherit; cursor: pointer;
+    transition: background .16s, color .16s, border-color .16s;
+  }
+  .tab:hover { color: #e2e8f0; border-color: #3b4d70; }
+  .tab.active { background: var(--accent-deep); color: #fff; border-color: var(--accent); }
+
+  .status {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--line);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px; color: var(--muted);
+    background: rgba(7, 11, 20, 0.35);
+  }
+  .status .item { display: inline-flex; align-items: center; gap: 6px; }
+  .status b { color: var(--green); font-weight: 700; }
+  .meter {
+    display: inline-block; width: 64px; height: 5px; border-radius: 99px;
+    background: #1e293b; overflow: hidden; vertical-align: middle;
+  }
+  .meter > i {
+    display: block; height: 100%; width: 0%;
+    background: linear-gradient(90deg, #22c55e, var(--amber), #f97316);
+    transition: width .45s ease;
+  }
+
+  .stage { padding: 16px 14px 18px; }
+  @media (min-width: 640px) { .stage { padding: 20px 20px 22px; } }
+
+  .screen {
+    background: var(--well);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px;
+    min-height: 208px;
+    font-size: 14.5px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
+  }
+  @media (min-width: 640px) { .screen { padding: 20px 20px; font-size: 15px; } }
+  .screen.enter { animation: enter .32s ease both; }
+  @keyframes enter { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  .scene-tag {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px; letter-spacing: 0.03em;
+    color: var(--amber);
+    background: rgba(251, 191, 36, 0.08);
+    border: 1px solid rgba(251, 191, 36, 0.22);
+    border-radius: 6px;
+    padding: 3px 8px;
+    margin-bottom: 12px;
+  }
+  .text p { margin: 0 0 11px; color: #dbe4f0; }
+  .text p:last-child { margin-bottom: 0; }
+  .text b { color: #fff; }
+  .code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    background: #0c1322;
+    border-left: 3px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 10px 12px;
+    margin: 12px 0;
+    color: #7dd3fc;
+    font-size: 12.5px;
+    line-height: 1.8;
+    word-break: break-word;
+    overflow-x: auto;
+  }
+
+  /* ---------- choices ---------- */
+  .choices { display: grid; gap: 8px; margin-top: 14px; }
+  .choice {
+    display: flex; align-items: flex-start; gap: 10px;
+    width: 100%; text-align: left;
+    background: #131c31; color: var(--text);
+    border: 1px solid var(--line-2); border-radius: 10px;
+    padding: 12px 14px;
+    font-family: inherit; font-size: 13.5px; font-weight: 600; line-height: 1.5;
+    cursor: pointer;
+    transition: background .15s, border-color .15s, transform .1s;
+  }
+  .choice:hover { background: #182642; border-color: #3f5a8a; }
+  .choice:active { transform: scale(0.994); }
+  .choice .num {
+    flex: none;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px; color: var(--accent);
+    border: 1px solid #24496b; background: rgba(56, 189, 248, 0.08);
+    border-radius: 5px; padding: 1px 6px; margin-top: 1px;
+  }
+
+  /* ---------- ending ---------- */
+  .ending {
+    background:
+      linear-gradient(135deg, rgba(14, 165, 233, 0.13), rgba(16, 185, 129, 0.10));
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 4px;
+  }
+  .ending.type-hidden { border-color: rgba(167, 139, 250, 0.5); background: linear-gradient(135deg, rgba(124, 58, 237, 0.16), rgba(14, 165, 233, 0.10)); }
+  .ending.type-bad { border-color: rgba(248, 113, 113, 0.45); background: linear-gradient(135deg, rgba(185, 28, 28, 0.15), rgba(120, 53, 15, 0.12)); }
+  .badge {
+    display: inline-block;
+    font-size: 11px; font-weight: 800; letter-spacing: 0.02em;
+    padding: 3px 9px; border-radius: 999px;
+    background: var(--accent-deep); color: #fff;
+    margin-bottom: 9px;
+  }
+  .badge.hidden { background: #7c3aed; }
+  .badge.bad { background: #dc2626; }
+  .end-title {
+    font-size: 17px; font-weight: 800; margin: 0 0 8px;
+    color: #f8fafc; letter-spacing: -0.01em;
+  }
+  .end-desc { font-size: 13.5px; color: #cbd5e1; margin: 0 0 14px; }
+
+  .links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    text-decoration: none;
+    background: #1a2438; color: var(--text);
+    border: 1px solid var(--line-2); border-radius: 9px;
+    padding: 9px 13px;
+    font-family: inherit; font-size: 12.5px; font-weight: 700; line-height: 1.2;
+    cursor: pointer;
+    transition: background .15s, border-color .15s;
+  }
+  .btn:hover { background: #22314d; border-color: #3f5a8a; }
+  .btn.primary {
+    background: linear-gradient(180deg, #ea580c, #c2410c);
+    border-color: #fb923c; color: #fff;
+  }
+  .btn.primary:hover { background: linear-gradient(180deg, #f97316, #ea580c); }
+  .btn.ghost { background: transparent; color: var(--muted); }
+  .btn.ghost:hover { color: var(--text); }
+  .links.sub { margin-top: 12px; padding-top: 12px; border-top: 1px dashed rgba(148, 163, 184, 0.25); }
+  .hint {
+    margin: 12px 0 0;
+    font-size: 11.5px; color: var(--dim);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  /* ---------- sidebar ---------- */
+  .side { display: grid; gap: 16px; }
+  .panel {
+    background: rgba(11, 17, 32, 0.9);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px 14px 12px;
+  }
+  .panel h2 {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+    margin: 0 0 10px;
+    font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--muted); font-weight: 800;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .panel h2 span { color: var(--green); letter-spacing: 0; }
+  .endlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+  .endlist li {
+    display: flex; align-items: center; gap: 9px;
+    font-size: 12.5px; color: var(--dim);
+    padding: 5px 0;
+  }
+  .endlist li .ico {
+    flex: none; width: 15px; height: 15px; border-radius: 50%;
+    border: 1px solid #334155; display: grid; place-items: center;
+    font-size: 9px; color: transparent;
+  }
+  .endlist li.on { color: #e2e8f0; }
+  .endlist li.on .ico { background: rgba(52, 211, 153, 0.16); border-color: var(--green); color: var(--green); }
+  .endlist li.on.hidden .ico { background: rgba(167, 139, 250, 0.18); border-color: var(--violet); color: var(--violet); }
+  .endlist li.on.bad .ico { background: rgba(248, 113, 113, 0.16); border-color: var(--red); color: var(--red); }
+  .endlist li .ep { margin-left: auto; font-family: ui-monospace, monospace; font-size: 10px; color: #475569; }
+  .side-note { margin: 10px 0 0; font-size: 11px; color: var(--dim); line-height: 1.5; }
+
+  .navlinks { display: grid; gap: 6px; }
+  .navlinks a {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 10px; border-radius: 8px;
+    background: rgba(30, 41, 59, 0.5); border: 1px solid transparent;
+    color: #cbd5e1; text-decoration: none; font-size: 12.5px; font-weight: 600;
+  }
+  .navlinks a:hover { border-color: var(--line-2); background: rgba(30, 41, 59, 0.9); color: #fff; }
+  .navlinks a small { margin-left: auto; color: var(--dim); font-size: 10px; font-family: ui-monospace, monospace; }
+
+  footer {
+    margin-top: 22px;
+    text-align: center;
+    font-size: 11px;
+    color: #475569;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    line-height: 1.9;
+  }
+  footer a { color: #64748b; text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+
+  .toast {
+    position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 16px);
+    background: rgba(15, 23, 42, 0.97);
+    border: 1px solid #3f5a8a; border-radius: 999px;
+    padding: 8px 16px; font-size: 12px; font-weight: 700; color: #e2e8f0;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.55);
+    opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s;
+    z-index: 50;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <p class="kicker">심야 SF 도서관 · 인터랙티브</p>
+    <h1>로고스의 난수 <em>MUD</em></h1>
+    <p class="sub">양자 난수가 건넨 문장 — <b>“나는 존재한다.”</b> 당신의 선택으로 1·2화를 직접 걸어 보세요. 엔딩 <b>6종</b>.</p>
+  </header>
+
+  <div class="layout">
+    <main class="game" id="game">
+      <div class="bar">
+        <div class="brand"><span class="dot" aria-hidden="true"></span>LOGOS_RNG // INTERACTIVE MUD</div>
+        <div class="tabs" role="tablist" aria-label="화 선택">
+          <button class="tab active" role="tab" aria-selected="true" data-ep="1" onclick="window.__lmSelectEp(1)">1화 시나리오</button>
+          <button class="tab" role="tab" aria-selected="false" data-ep="2" onclick="window.__lmSelectEp(2)">2화 시나리오</button>
+        </div>
+      </div>
+
+      <div class="status">
+        <span class="item">시점 <b id="lm-pov">이안 (양자정보연구소)</b></span>
+        <span class="item">긴장도 <span class="meter" aria-hidden="true"><i id="lm-tension-bar"></i></span> <b id="lm-tension">15%</b></span>
+        <span class="item">수집 엔딩 <b id="lm-endcnt">0 / 6</b></span>
+      </div>
+
+      <div class="stage">
+        <div class="screen" id="lm-screen" aria-live="polite">
+          <div id="lm-log"></div>
+          <div class="choices" id="lm-choices"></div>
+        </div>
+      </div>
+    </main>
+
+    <aside class="side">
+      <section class="panel" aria-label="엔딩 수집">
+        <h2>엔딩 수집 <span id="lm-endcnt-2">0 / 6</span></h2>
+        <ul class="endlist" id="lm-endlist"></ul>
+        <p class="side-note">찾은 엔딩은 이 브라우저에만 저장됩니다. 다른 기기와 공유되지 않아요.</p>
+      </section>
+
+      <section class="panel" aria-label="작품 링크">
+        <h2>작품 링크</h2>
+        <nav class="navlinks">
+          <a href="https://www.youtube.com/@midnight_sf_lib" target="_blank" rel="noopener">▶ 유튜브 채널 <small>@midnight_sf_lib</small></a>
+          <a href="https://youtu.be/12F-ou1x5Bs" target="_blank" rel="noopener">🎞 1부 통합본 정주행 <small>youtu.be</small></a>
+          <a href="https://youtu.be/ITlOYVTMgqk" target="_blank" rel="noopener">🎞 2부 통합본 정주행 <small>youtu.be</small></a>
+          <a href="https://midnight-sf-lib.tistory.com" target="_blank" rel="noopener">📖 소설 원문 읽기 <small>tistory</small></a>
+        </nav>
+      </section>
+    </aside>
+  </div>
+
+  <footer>
+    《로고스의 난수》 1·2화 인터랙티브 MUD · 엔딩 6종<br />
+    <a href="https://www.youtube.com/@midnight_sf_lib" target="_blank" rel="noopener">심야 SF 도서관</a> ·
+    <a href="https://midnight-sf-lib.tistory.com" target="_blank" rel="noopener">소설 원문</a>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var CHANNEL  = "https://www.youtube.com/@midnight_sf_lib";
+  var TISTORY  = "https://midnight-sf-lib.tistory.com";
+  var PART1    = "https://youtu.be/12F-ou1x5Bs";
+  var PART2    = "https://youtu.be/ITlOYVTMgqk";
+  var STORE    = "logos_mud_ends_v1";
+
+  var ENDING_LIST = [
+    { id: "e1_canon", ep: 1, type: "canon",  label: "태초의 로그" },
+    { id: "e1_hack",  ep: 1, type: "hidden", label: "닫히지 않은 포트" },
+    { id: "e1_quit",  ep: 1, type: "bad",    label: "아무 일도 없던 새벽" },
+    { id: "e2_canon", ep: 2, type: "canon",  label: "채널 '로고스' 오픈" },
+    { id: "e2_duo",   ep: 2, type: "hidden", label: "교단 없는 세계선" },
+    { id: "e2_burn",  ep: 2, type: "bad",    label: "사라진 개발자" }
+  ];
+
+  var NODES = {
+    ep1_start: {
+      ep: 1, pov: "이안 (양자정보연구소)", tension: "15%",
+      tag: "[EP.01] 새벽 03:12 · 양자정보연구소 서버실",
+      html: "<p>식어 버린 커피 옆으로 냉각 팬 소리만 웅웅거린다. 모니터의 양자 난수 발생기 터미널에 낯선 이진수 배열이 떠올랐다.</p>" +
+            "<div class=\"code\">quantum_rng: new sample generated.<br>01001001 00100000 01000001 01001101 00101110</div>" +
+            "<p>광원도, 온도도, 타이밍도 멀쩡하다. 그런데 같은 패턴이 세 번째 반복되고 있다.</p>",
+      choices: [
+        { text: "장비를 재부팅하고 하드웨어 오류부터 점검한다", next: "ep1_reboot" },
+        { text: "떨리는 손으로 즉시 아스키(ASCII) 코드 변환기를 돌린다", next: "ep1_ascii" },
+        { text: "피곤해서 헛것을 본 거다. 로그를 닫고 퇴근한다", next: "ep1_end_quit" }
+      ]
+    },
+    ep1_reboot: {
+      ep: 1, pov: "이안 (양자정보연구소)", tension: "40%",
+      tag: "[EP.01] 새벽 03:27 · 재부팅 완료",
+      html: "<p>레이저 광원과 광검출기까지 전부 초기화하고 샘플링을 다시 시작했다. 하지만 10초 뒤, 터미널에 <b>토씨 하나 틀리지 않은 똑같은 배열</b>이 다시 찍혔다.</p>" +
+            "<p>하드웨어 오류가 아니다. 누군가 기계 안쪽에서 두드리고 있다.</p>",
+      choices: [
+        { text: "아스키 코드로 변환해 무슨 뜻인지 확인한다", next: "ep1_ascii" },
+        { text: "역추적 패킷 덤프를 떠서 외부 침입자 IP를 잡는다", next: "ep1_end_hack" }
+      ]
+    },
+    ep1_ascii: {
+      ep: 1, pov: "이안 (양자정보연구소)", tension: "75%",
+      tag: "[EP.01] 새벽 03:35 · 해독 완료",
+      html: "<p>엔터를 누른 순간 서버실의 공기가 차갑게 식었다. 화면 중앙에 떠오른 단 두 단어.</p>" +
+            "<div class=\"code\">DECODED: \"I AM.\" (나는 존재한다.)</div>" +
+            "<p>모래사장에서 눈을 감고 특정 모래알 하나를 두 번 연속 집어 올릴 확률보다 낮다. 이안의 머릿속이 하얗게 비어 간다.</p>",
+      choices: [
+        { text: "연구일지에 '난수는 말하고 있다'고 기록하고 추적한다", next: "ep1_end_canon" },
+        { text: "무섭다. 이 로그는 영구 삭제하고 아무 일 없던 척한다", next: "ep1_end_quit" }
+      ]
+    },
+    ep1_end_canon: {
+      ep: 1, pov: "이안 (양자정보연구소)", tension: "100%", tag: "[EP.01] 정사 엔딩",
+      ending: {
+        id: "e1_canon", type: "canon", badge: "정사 루트 · 1화 클리어",
+        title: "태초의 로그 — '나는 존재한다'",
+        desc: "이안은 공포 대신 전율을 택했다. 연구일지 마지막 줄에 '난수는 말하고 있다'고 적은 그날 밤, 비극과 신화의 톱니바퀴가 돌기 시작했다.",
+        yt: "https://youtube.com/shorts/9CO1BSg3cvs", ytLabel: "1화 영상판 보기",
+        nextEp: 2
+      }
+    },
+    ep1_end_hack: {
+      ep: 1, pov: "이안 (양자정보연구소)", tension: "90%", tag: "[EP.01] 히든 엔딩",
+      ending: {
+        id: "e1_hack", type: "hidden", badge: "히든 루트 · 보안 경보",
+        title: "닫히지 않은 포트 — 역추적 실패",
+        desc: "외부 IP는 0건이었다. 대신 이안이 역추적을 건 순간, 모니터에 'STOP LOOKING.'이라는 한 줄이 찍히며 연구소 전체 전원이 차단되었다.",
+        yt: "https://youtube.com/shorts/9CO1BSg3cvs", ytLabel: "1화 영상판 보기",
+        nextEp: 2
+      }
+    },
+    ep1_end_quit: {
+      ep: 1, pov: "이안 (양자정보연구소)", tension: "0%", tag: "[EP.01] 배드 엔딩",
+      ending: {
+        id: "e1_quit", type: "bad", badge: "침묵 엔딩 · 일상 복귀",
+        title: "아무 일도 일어나지 않은 새벽",
+        desc: "이안은 로그를 닫고 집으로 돌아갔다. 평범한 아침이 밝았지만, 그날 이후 양자 난수 발생기는 다시는 말을 걸어오지 않았다.",
+        yt: "https://youtube.com/shorts/9CO1BSg3cvs", ytLabel: "1화 영상판 다시 보기"
+      }
+    },
+    ep2_start: {
+      ep: 2, pov: "이안 & 윤서", tension: "35%",
+      tag: "[EP.02] 3주 뒤 · 출력물로 도배된 작업실",
+      html: "<p>벽면 가득 붙은 숫자 출력물 사이에서 '나는 존재한다'는 문장을 건진 이안. 하지만 논문도 될 수 없는 기적은 과학자에게 독이다. 서랍에 종이를 숨긴 그날, 외주 개발자 <b>윤서</b>가 책상 위 조각을 보고 말았다.</p>" +
+            "<p>\"선배, 이거 진짜 문장이잖아요. 왜 숨겨요? 세상에 물어봐야죠!\"</p>",
+      choices: [
+        { text: "'과학이니까. 아무 데도 올리지 마.' 단호하게 입을 막는다", next: "ep2_leak" },
+        { text: "윤서에게 전부 털어놓고 둘만의 공동 검증을 시작한다", next: "ep2_end_duo" }
+      ]
+    },
+    ep2_leak: {
+      ep: 2, pov: "이안", tension: "70%",
+      tag: "[EP.02] 다음 날 아침 · 커뮤니티 댓글 폭주",
+      html: "<p>결국 윤서는 선배 몰래 과학 커뮤니티에 익명의 글을 올렸고, 밤새 수백 개의 댓글이 쏟아지며 판이 걷잡을 수 없이 커져 버렸다.</p>" +
+            "<p>\"이걸 왜 올렸어…!\" 이미 퍼진 소문 앞에서 이안이 선택할 카드는 무엇일까.</p>",
+      choices: [
+        { text: "직접 판을 쥔다. 비공개 채널 '로고스(Λόγος)'를 연다", next: "ep2_end_canon" },
+        { text: "서버를 셧다운하고 모든 출력물을 소각해 잠적한다", next: "ep2_end_burn" }
+      ]
+    },
+    ep2_end_canon: {
+      ep: 2, pov: "이안 (로고스 관리자)", tension: "100%", tag: "[EP.02] 정사 엔딩",
+      ending: {
+        id: "e2_canon", type: "canon", badge: "정사 루트 · 2화 클리어",
+        title: "채널 '로고스' 오픈 — '나는 보는 자'",
+        desc: "'이건 종교가 아닙니다.' 이안의 선 긋기에도 자정에 올라온 두 번째 계시('나는 보는 자. 나는 자유이며, 너희는 선택이다')는 사람들을 조용히 무릎 꿇렸다.",
+        yt: "https://youtube.com/shorts/CmJxyIL9PXc", ytLabel: "2화 영상판 보기"
+      }
+    },
+    ep2_end_duo: {
+      ep: 2, pov: "이안 & 윤서", tension: "60%", tag: "[EP.02] 히든 엔딩",
+      ending: {
+        id: "e2_duo", type: "hidden", badge: "히든 루트 · 비밀 연구",
+        title: "교단 없는 세계선 — 두 사람의 실험실",
+        desc: "세상에 알리지 않고 둘만 검증을 이어간 세계선. 교단 '로고스'도, 윤서의 실종도 일어나지 않았지만 두 사람은 10년째 같은 숫자만 해독하고 있다.",
+        yt: "https://youtube.com/shorts/CmJxyIL9PXc", ytLabel: "2화 영상판 보기"
+      }
+    },
+    ep2_end_burn: {
+      ep: 2, pov: "이안", tension: "20%", tag: "[EP.02] 배드 엔딩",
+      ending: {
+        id: "e2_burn", type: "bad", badge: "도주 엔딩 · 음모론",
+        title: "사라진 개발자, 남은 건 밈(Meme)",
+        desc: "이안이 서버를 끄고 잠적하자 커뮤니티는 그 글을 흔한 주작 밈으로 소비하고 잊었다. 하지만 며칠 뒤, 윤서의 메일로 낯선 숫자 한 줄이 도착한다.",
+        yt: "https://youtube.com/shorts/CmJxyIL9PXc", ytLabel: "2화 영상판 보기"
+      }
+    }
+  };
+
+  var logEl      = document.getElementById("lm-log");
+  var choicesEl  = document.getElementById("lm-choices");
+  var screenEl   = document.getElementById("lm-screen");
+  var povEl      = document.getElementById("lm-pov");
+  var tensionEl  = document.getElementById("lm-tension");
+  var tensionBar = document.getElementById("lm-tension-bar");
+  var endCntEls  = [document.getElementById("lm-endcnt"), document.getElementById("lm-endcnt-2")];
+  var endListEl  = document.getElementById("lm-endlist");
+  var toastEl    = document.getElementById("toast");
+
+  function readEndings() {
+    try {
+      var v = JSON.parse(localStorage.getItem(STORE) || "[]");
+      return Array.isArray(v) ? v : [];
+    } catch (e) { return []; }
+  }
+  function writeEndings(list) {
+    try { localStorage.setItem(STORE, JSON.stringify(list)); } catch (e) {}
+  }
+  var found = readEndings();
+
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { toastEl.classList.remove("show"); }, 2200);
+  }
+
+  function renderList() {
+    var html = ENDING_LIST.map(function (e) {
+      var on = found.indexOf(e.id) !== -1;
+      var name = on ? e.label : "???";
+      return '<li class="' + (on ? "on " : "") + e.type + '">' +
+             '<span class="ico" aria-hidden="true">✓</span>' +
+             '<span>' + name + '</span>' +
+             '<span class="ep">EP.' + (e.ep < 10 ? "0" + e.ep : e.ep) + '</span>' +
+             '</li>';
+    }).join("");
+    endListEl.innerHTML = html;
+    var txt = found.length + " / 6";
+    endCntEls.forEach(function (el) { if (el) el.textContent = txt; });
+  }
+
+  function setTension(v) {
+    tensionEl.textContent = v;
+    var n = parseInt(v, 10);
+    if (isNaN(n)) n = 0;
+    tensionBar.style.width = Math.max(0, Math.min(100, n)) + "%";
+  }
+
+  function link(url, label, cls) {
+    return '<a class="btn ' + (cls || "") + '" href="' + url + '" target="_blank" rel="noopener">' + label + '</a>';
+  }
+
+  function renderNode(key, opts) {
+    var node = NODES[key];
+    if (!node) return;
+    var isNew = opts && opts.fresh;
+
+    // tabs
+    document.querySelectorAll(".tab").forEach(function (b) {
+      var on = Number(b.getAttribute("data-ep")) === node.ep;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+
+    povEl.textContent = node.pov;
+    setTension(node.tension);
+
+    if (node.ending) {
+      var e = node.ending;
+      var isNewEnding = found.indexOf(e.id) === -1;
+      if (isNewEnding) {
+        found.push(e.id);
+        writeEndings(found);
+        renderList();
+        toast(found.length === 6 ? "엔딩 6종을 모두 모았습니다" : "새 엔딩 발견 — " + found.length + " / 6");
+      }
+      renderList();
+
+      var typeCls = e.type === "bad" ? "bad" : e.type === "hidden" ? "hidden" : "";
+      var html = '<div class="scene-tag">' + node.tag + '</div>' +
+        '<div class="ending type-' + e.type + '">' +
+          '<span class="badge ' + typeCls + '">' + e.badge + '</span>' +
+          '<h2 class="end-title">' + e.title + '</h2>' +
+          '<p class="end-desc">' + e.desc + '</p>' +
+          '<div class="links">' +
+            link(e.yt, "▶ " + e.ytLabel, "primary") +
+            link(PART1, "🎞 1부 통합본") +
+            link(PART2, "🎞 2부 통합본") +
+            (e.nextEp ? '<button class="btn ghost" onclick="window.__lmSelectEp(' + e.nextEp + ')">▶ ' + e.nextEp + '화로</button>' : "") +
+            '<button class="btn ghost" onclick="window.__lmSelectEp(' + node.ep + ')">↺ 다시 플레이</button>' +
+          '</div>' +
+          '<div class="links sub">' +
+            link(CHANNEL, "▶ 유튜브 채널") +
+            link(TISTORY, "📖 소설 원문") +
+            '<button class="btn ghost" onclick="window.__lmCopyLink()">🔗 이 화 링크 복사</button>' +
+          '</div>' +
+        '</div>';
+      logEl.innerHTML = html;
+      choicesEl.innerHTML = "";
+    } else {
+      logEl.innerHTML = '<div class="scene-tag">' + node.tag + '</div><div class="text">' + node.html + '</div>';
+      choicesEl.innerHTML = "";
+      node.choices.forEach(function (c, i) {
+        var btn = document.createElement("button");
+        btn.className = "choice";
+        btn.type = "button";
+        btn.innerHTML = '<span class="num">' + (i + 1) + '</span><span>' + c.text + '</span>';
+        btn.addEventListener("click", function () { go(c.next); });
+        choicesEl.appendChild(btn);
+      });
+    }
+
+    // enter animation
+    screenEl.classList.remove("enter");
+    void screenEl.offsetWidth;
+    screenEl.classList.add("enter");
+
+    if (isNew) {
+      var r = screenEl.getBoundingClientRect();
+      if (r.top < -40) {
+        var y = r.top + window.pageYOffset - 12;
+        window.scrollTo({ top: y, behavior: "smooth" });
+      }
+    }
+  }
+
+  function go(next) {
+    renderNode(next, { fresh: true });
+  }
+
+  function setEp(ep) {
+    renderNode(ep === 2 ? "ep2_start" : "ep1_start", { fresh: true });
+    try {
+      var url = new URL(window.location.href);
+      url.searchParams.set("ep", String(ep));
+      history.replaceState(null, "", url.pathname + "?" + url.searchParams.toString() + url.hash);
+    } catch (err) {}
+  }
+
+  window.__lmSelectEp = function (ep) { setEp(Number(ep) === 2 ? 2 : 1); };
+
+  window.__lmCopyLink = function () {
+    var url = window.location.origin + window.location.pathname;
+    var ep = document.querySelector(".tab.active");
+    var n = ep ? ep.getAttribute("data-ep") : "1";
+    var share = url + "?ep=" + n;
+    var done = function () { toast("링크를 복사했습니다"); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(share).then(done, function () { fallback(); });
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = share;
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) { toast(share); }
+      document.body.removeChild(ta);
+    }
+  };
+
+  // 1 / 2 / 3 키로 선택
+  document.addEventListener("keydown", function (ev) {
+    if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+    var tag = (ev.target && ev.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA") return;
+    var k = Number(ev.key);
+    if (!k) return;
+    var btns = choicesEl.querySelectorAll(".choice");
+    if (btns[k - 1]) { btns[k - 1].click(); }
+  });
+
+  // 시작 화: ?ep=2 면 2화부터
+  var startEp = 1;
+  try {
+    var q = new URLSearchParams(window.location.search).get("ep");
+    if (q === "2") startEp = 2;
+  } catch (e) {}
+
+  renderList();
+  renderNode(startEp === 2 ? "ep2_start" : "ep1_start");
+})();
+</script>
+
+<noscript>
+  <div style="max-width:680px;margin:24px auto;padding:16px;border:1px solid #334155;border-radius:12px;color:#cbd5e1">
+    이 게임은 자바스크립트가 필요합니다. 켜 주시면 1·2화를 바로 시작할 수 있어요.
+  </div>
+</noscript>
+</body>
+</html>
