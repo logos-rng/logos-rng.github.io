@@ -15,6 +15,14 @@
 - 7장부터: https://logos-rng.github.io/part2/?ep=7
 - 12장부터: https://logos-rng.github.io/part2/?ep=12
 
+## 3부 인터랙티브 MUD (13~18화)
+
+《로고스의 난수》 3부 **'어둠 속의 붉은 점'** (EP.13 ~ EP.18). 6장 · 엔딩 7종(정사 1 · 히든 3 · 배드 3).
+
+- 플레이: https://logos-rng.github.io/part3/
+- 13장부터: https://logos-rng.github.io/part3/?ep=13
+- 18장부터: https://logos-rng.github.io/part3/?ep=18
+
 ## 무엇이 있나
 
 - **시점 전환**: 1~5장은 이안, 6장은 루카스.
@@ -39,5 +47,6 @@
 | `style.css` | 스타일 (모바일·PC 반응형) |
 | `game.js` | 시나리오 노드 · 분기 엔진 |
 | `part2/index.html` · `part2/style.css` · `part2/game.js` | 2부(7~12화) 게임. 같은 엔진, 별도의 저장 키 |
+| `part3/index.html` · `part3/style.css` · `part3/game.js` | 3부(13~18화) 게임. 같은 엔진, 별도의 저장 키 |
 
 정적 파일 세 개로 동작합니다. 빌드 과정 없음.
