@@ -1310,7 +1310,7 @@
         "</div>" +
         "<div class=\"links\">" +
           "<a class=\"btn primary\" href=\"" + LINKS.part1 + "\" target=\"_blank\" rel=\"noopener\">▶ 1부 통합본으로 보기</a>" +
-          "<a class=\"btn\" href=\"" + LINKS.game2 + "\">🕹 2부 인터랙티브</a>" +
+          "<a class=\"btn\" href=\"" + LINKS.game2 + "\" target=\"_blank\" rel=\"noopener\">🕹 2부 인터랙티브</a>" +
           "<a class=\"btn\" href=\"" + LINKS.part2 + "\" target=\"_blank\" rel=\"noopener\">🎞 2부 통합본</a>" +
           "<a class=\"btn\" href=\"" + LINKS.part3 + "\" target=\"_blank\" rel=\"noopener\">🎞 3부 통합본</a>" +
           "<a class=\"btn\" href=\"" + LINKS.channel + "\" target=\"_blank\" rel=\"noopener\">▶ 유튜브 채널</a>" +
