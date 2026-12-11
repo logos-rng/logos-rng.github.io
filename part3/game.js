@@ -6,8 +6,10 @@
   var LINKS = {
     channel: "https://www.youtube.com/@midnight_sf_lib",
     tistory: "https://midnight-sf-lib.tistory.com",
+    tistory3: "https://midnight-sf-lib.tistory.com/25",
     part1: "https://youtu.be/12F-ou1x5Bs",
     part2: "https://youtu.be/ITlOYVTMgqk",
+    part3: "https://youtu.be/aQgeadjppd4",
     game1: "../",
     game2: "../part2/"
   };
@@ -1437,12 +1439,13 @@
           "<span>엔딩 <b>" + foundEndings.length + " / " + MAX_ENDINGS + "</b></span>" +
         "</div>" +
         "<div class=\"links\">" +
-          "<a class=\"btn primary\" href=\"" + LINKS.channel + "\" target=\"_blank\" rel=\"noopener\">▶ 유튜브 채널에서 보기</a>" +
-          "<a class=\"btn\" href=\"" + LINKS.part2 + "\" target=\"_blank\" rel=\"noopener\">🎞 2부 통합본</a>" +
-          "<a class=\"btn\" href=\"" + LINKS.part1 + "\" target=\"_blank\" rel=\"noopener\">🎞 1부 통합본</a>" +
+          "<a class=\"btn primary\" href=\"" + LINKS.part3 + "\" target=\"_blank\" rel=\"noopener\">▶ 3부 통합본으로 보기</a>" +
           "<a class=\"btn\" href=\"" + LINKS.game2 + "\" target=\"_blank\" rel=\"noopener\">🕹 2부 인터랙티브</a>" +
           "<a class=\"btn\" href=\"" + LINKS.game1 + "\" target=\"_blank\" rel=\"noopener\">🕹 1부 인터랙티브</a>" +
-          "<a class=\"btn\" href=\"" + LINKS.tistory + "\" target=\"_blank\" rel=\"noopener\">📖 소설 원문</a>" +
+          "<a class=\"btn\" href=\"" + LINKS.part2 + "\" target=\"_blank\" rel=\"noopener\">🎞 2부 통합본</a>" +
+          "<a class=\"btn\" href=\"" + LINKS.part1 + "\" target=\"_blank\" rel=\"noopener\">🎞 1부 통합본</a>" +
+          "<a class=\"btn\" href=\"" + LINKS.tistory3 + "\" target=\"_blank\" rel=\"noopener\">📖 3부 통합본 읽기</a>" +
+          "<a class=\"btn\" href=\"" + LINKS.channel + "\" target=\"_blank\" rel=\"noopener\">▶ 유튜브 채널</a>" +
         "</div>" +
         "<div class=\"links sub\">" +
           "<button class=\"btn ghost\" id=\"lm-again\">↺ 처음부터 다시</button>" +

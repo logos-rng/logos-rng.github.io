@@ -35,9 +35,13 @@
 - 유튜브 채널 — 심야 SF 도서관: https://www.youtube.com/@midnight_sf_lib
 - 1부 통합본: https://youtu.be/12F-ou1x5Bs
 - 2부 통합본: https://youtu.be/ITlOYVTMgqk
+- 3부 통합본: https://youtu.be/aQgeadjppd4
 - 1화 영상판: https://youtube.com/shorts/9CO1BSg3cvs
 - 2화 영상판: https://youtube.com/shorts/CmJxyIL9PXc
+- 2부 인터랙티브: https://logos-rng.github.io/part2/
+- 3부 인터랙티브: https://logos-rng.github.io/part3/
 - 소설 원문: https://midnight-sf-lib.tistory.com
+- 3부 통합본(티스토리): https://midnight-sf-lib.tistory.com/25
 
 ## 파일
 

@@ -8,7 +8,9 @@
     tistory: "https://midnight-sf-lib.tistory.com",
     part1: "https://youtu.be/12F-ou1x5Bs",
     part2: "https://youtu.be/ITlOYVTMgqk",
-    game1: "../"
+    part3: "https://youtu.be/aQgeadjppd4",
+    game1: "../",
+    game3: "../part3/"
   };
 
   var CHAPTERS = [
@@ -1477,6 +1479,8 @@
         "</div>" +
         "<div class=\"links\">" +
           "<a class=\"btn primary\" href=\"" + LINKS.part2 + "\" target=\"_blank\" rel=\"noopener\">▶ 2부 통합본으로 보기</a>" +
+          "<a class=\"btn\" href=\"" + LINKS.game3 + "\" target=\"_blank\" rel=\"noopener\">🕹 3부 인터랙티브</a>" +
+          "<a class=\"btn\" href=\"" + LINKS.part3 + "\" target=\"_blank\" rel=\"noopener\">🎞 3부 통합본</a>" +
           "<a class=\"btn\" href=\"" + LINKS.part1 + "\" target=\"_blank\" rel=\"noopener\">🎞 1부 통합본</a>" +
           "<a class=\"btn\" href=\"" + LINKS.game1 + "\" target=\"_blank\" rel=\"noopener\">🕹 1부 인터랙티브</a>" +
           "<a class=\"btn\" href=\"" + LINKS.channel + "\" target=\"_blank\" rel=\"noopener\">▶ 유튜브 채널</a>" +
