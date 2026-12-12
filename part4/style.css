@@ -497,3 +497,8 @@ footer a:hover { color: var(--accent); }
 @media (max-width: 380px) {
   .answer { grid-template-columns: 1fr; }
 }
+
+/* narrow frames (tistory 600px iframe) — keep the page under the embed height */
+@media (max-width: 919px) {
+  .cluelist { max-height: 264px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+}
