@@ -18,12 +18,12 @@
   };
 
   var CHAPTERS = [
-    { n: 19, code: "EP.19", title: "먼동이 트기 전, 오래된 집" },
-    { n: 20, code: "EP.20", title: "이안 ① 정답을 몰랐던 밤들" },
-    { n: 21, code: "EP.21", title: "이안 ② 빗속의 연구실" },
-    { n: 22, code: "EP.22", title: "이안 ③ 첫 번째 계시" },
-    { n: 23, code: "EP.23", title: "이안 ④ 징조와 계시의 밤" },
-    { n: 24, code: "EP.24", title: "이안 ⑤ 부적과 메시아" }
+    { n: 19, code: "EP.19", title: "먼동이 트기 전" },
+    { n: 20, code: "EP.20", title: "정답을 몰랐던 밤들" },
+    { n: 21, code: "EP.21", title: "빗속의 연구실" },
+    { n: 22, code: "EP.22", title: "첫 번째 계시" },
+    { n: 23, code: "EP.23", title: "징조와 계시의 밤" },
+    { n: 24, code: "EP.24", title: "부적과 메시아" }
   ];
 
   var CLUES = {

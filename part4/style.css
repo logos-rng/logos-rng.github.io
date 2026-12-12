@@ -155,8 +155,9 @@ a { color: var(--accent); }
   transition: color .2s, border-color .2s;
   white-space: nowrap;
 }
+.chap { overflow: hidden; }
 .chap b { display: block; font-size: 10px; font-weight: 700; }
-.chap span { display: block; font-size: 9px; opacity: 0.75; margin-top: 1px; }
+.chap span { display: block; font-size: 9px; opacity: 0.75; margin-top: 1px; overflow: hidden; text-overflow: ellipsis; }
 .chap.done { color: #64748b; border-bottom-color: #1e3a5f; }
 .chap.now { color: var(--accent); border-bottom-color: var(--accent); }
 .chap.now b { text-shadow: 0 0 10px rgba(56, 189, 248, 0.5); }
