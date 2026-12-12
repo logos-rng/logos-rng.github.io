@@ -505,4 +505,7 @@ footer a:hover { color: var(--accent); }
   .ending .end-desc { font-size: 12.5px; line-height: 1.7; }
   .links { gap: 6px; }
   .links .btn { padding: 9px 12px; font-size: 12.5px; }
+  .navlinks { grid-template-columns: 1fr 1fr; gap: 4px; }
+  .navlinks a { padding: 7px 9px; font-size: 11.5px; gap: 6px; }
+  .navlinks a small { display: none; }
 }
