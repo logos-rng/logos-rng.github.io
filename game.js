@@ -10,6 +10,8 @@
     part2: "https://youtu.be/ITlOYVTMgqk",
     part3: "https://youtu.be/aQgeadjppd4",
     game2: "part2/",
+    game3: "part3/",
+    game4: "part4/",
     ep1: "https://youtube.com/shorts/9CO1BSg3cvs",
     ep2: "https://youtube.com/shorts/CmJxyIL9PXc"
   };
@@ -1311,6 +1313,7 @@
         "<div class=\"links\">" +
           "<a class=\"btn primary\" href=\"" + LINKS.part1 + "\" target=\"_blank\" rel=\"noopener\">▶ 1부 통합본으로 보기</a>" +
           "<a class=\"btn\" href=\"" + LINKS.game2 + "\" target=\"_blank\" rel=\"noopener\">🕹 2부 인터랙티브</a>" +
+          "<a class=\"btn\" href=\"" + LINKS.game4 + "\" target=\"_blank\" rel=\"noopener\">🕹 4부 인터랙티브</a>" +
           "<a class=\"btn\" href=\"" + LINKS.part2 + "\" target=\"_blank\" rel=\"noopener\">🎞 2부 통합본</a>" +
           "<a class=\"btn\" href=\"" + LINKS.part3 + "\" target=\"_blank\" rel=\"noopener\">🎞 3부 통합본</a>" +
           "<a class=\"btn\" href=\"" + LINKS.channel + "\" target=\"_blank\" rel=\"noopener\">▶ 유튜브 채널</a>" +
