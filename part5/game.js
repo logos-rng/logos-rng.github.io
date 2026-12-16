@@ -202,7 +202,7 @@
       html:
         "<p>화면 아래쪽, 붉은 글씨가 지나간 자리에 거절 기록이 세 줄 남아 있었다.</p>" +
         "<div class='code'>14:02:01  PASS 4815  →  REJECT<br>14:02:02  PASS 4816  →  REJECT<br>14:02:03  PASS 4817  →  REJECT</div>" +
-        "<p>세 번 다 값이 달랐고, 세 번 다 초가 달랐다. 값은 초를 따라 하나씩 올랐다. 그는 그 세 줄을 오래 보았다. 암호가 비밀이 아니라 시계라면, 이 벽이 지키는 것은 문이 아니라 시간이었다.</p>",
+        "<p>세 번 다 값이 달랐고, 세 번 다 초가 달랐다. 값은 초를 따라 하나씩 올랐다. 그는 그 세 줄을 오래 보았다. 서버의 시계는 다른 시간대에 맞춰져 있었다. 14:02는 이 방의 시간이 아니라, 저쪽의 시간이었다. 암호가 비밀이 아니라 시계라면, 이 벽이 지키는 것은 문이 아니라 시간이었다.</p>",
       choices: [
         { t: "14:02:07의 값을 넣어 본다", sub: "판가름", next: "p25_puzzle" },
         { t: "붉은 줄을 다시 읽는다 — 힌트", sub: "한 줄", next: "p25_hint", d: { c: "clock_pass" } },
@@ -1277,7 +1277,7 @@
           "<span class=\"chip\">장면 <b>" + sceneCount + "</b></span>" +
           "<span class=\"chip\">단서 <b>" + MAX_CLUES + "</b></span>" +
           "<span class=\"chip\">엔딩 <b>" + MAX_ENDINGS + "</b></span>" +
-          "<span class=\"chip\">1회 <b>20–25분</b></span>" +
+          "<span class=\"chip\">1회 <b>25–30분</b></span>" +
         "</div>" +
         "<div class=\"links\">" +
           "<button class=\"btn primary\" id=\"lm-start\">▶ 5부 처음부터 시작</button>" +
