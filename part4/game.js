@@ -12,9 +12,11 @@
     part1: "https://youtu.be/12F-ou1x5Bs",
     part2: "https://youtu.be/ITlOYVTMgqk",
     part3: "https://youtu.be/aQgeadjppd4",
+    part4: "https://youtu.be/ZMdVyAE2RnQ",
     game1: "../",
     game2: "../part2/",
-    game3: "../part3/"
+    game3: "../part3/",
+    game5: "../part5/"
   };
 
   var CHAPTERS = [
@@ -1397,9 +1399,11 @@
         "<div class=\"links\">" +
           "<a class=\"btn primary\" href=\"" + LINKS.tistory24 + "\" target=\"_blank\" rel=\"noopener\">📖 24화 읽기</a>" +
           "<a class=\"btn\" href=\"" + LINKS.tistory19 + "\" target=\"_blank\" rel=\"noopener\">📖 19화부터 읽기</a>" +
+          "<a class=\"btn primary\" href=\"" + LINKS.game5 + "\" rel=\"noopener\">🕹 5부 인터랙티브 — 다음 편</a>" +
           "<a class=\"btn\" href=\"" + LINKS.game3 + "\" target=\"_blank\" rel=\"noopener\">🕹 3부 인터랙티브</a>" +
           "<a class=\"btn\" href=\"" + LINKS.game2 + "\" target=\"_blank\" rel=\"noopener\">🕹 2부 인터랙티브</a>" +
           "<a class=\"btn\" href=\"" + LINKS.game1 + "\" target=\"_blank\" rel=\"noopener\">🕹 1부 인터랙티브</a>" +
+          "<a class=\"btn\" href=\"" + LINKS.part4 + "\" target=\"_blank\" rel=\"noopener\">🎞 4부 통합본</a>" +
           "<a class=\"btn\" href=\"" + LINKS.part3 + "\" target=\"_blank\" rel=\"noopener\">🎞 3부 통합본</a>" +
           "<a class=\"btn\" href=\"" + LINKS.playlist + "\" target=\"_blank\" rel=\"noopener\">▶ 재생목록</a>" +
           "<a class=\"btn\" href=\"" + LINKS.channel + "\" target=\"_blank\" rel=\"noopener\">▶ 유튜브 채널</a>" +

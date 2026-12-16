@@ -32,12 +32,22 @@
 - 22장(첫 번째 계시 · 16진수 퍼즐)부터: https://logos-rng.github.io/part4/?ep=22
 - 24장부터: https://logos-rng.github.io/part4/?ep=24
 
+## 5부 인터랙티브 MUD (25~30화)
+
+《로고스의 난수》 5부 **'방아쇠'** (EP.25 ~ EP.30). 5장 · 장면 75 · 단서 31종 · 엔딩 7종(정사 1 · 히든 3 · 배드 3).
+
+- 플레이: https://logos-rng.github.io/part5/
+- 25장(집 작업실의 밤 · 초를 읽는 암호 퍼즐)부터: https://logos-rng.github.io/part5/?ep=25
+- 28장(주기도문 · 여덟 자리 이진수 퍼즐)부터: https://logos-rng.github.io/part5/?ep=28
+- 30장(돌아올 수 없는 선)부터: https://logos-rng.github.io/part5/?ep=30
+
 ## 무엇이 있나
 
 - **시점 전환**: 1~5장은 이안, 6장은 루카스. 4부는 19장이 루카스(일기장을 줍는 밤), 20~24장이 이안의 일기 속 1인칭이다.
 - **상태창**: 신뢰 · 위험 · 단서. 선택에 따라 수치가 바뀌고 단서 노트에 기록됩니다.
 - **7개의 결말**: 정사 1, 히든 3, 배드 3. 마지막 장의 분기와 그때까지 모은 단서·신뢰도가 결말을 가릅니다.
 - **퍼즐**: 4부 22장에는 16진수 아스키 해독 퍼즐이 있다. `49 20 41 4D 2E` — 두 자리씩 끊어 41부터 시작하는 알파벳 표와 대조하면 다섯 글자가 나온다.
+- **5부 퍼즐**: 25장에는 초마다 하나씩 오르는 암호(`14:02:07`의 값)를 읽는 퍼즐이, 28장에는 네 자리씩 끊어 외우던 벽의 숫자에서 여덟 자리 난수 첫 코드(`10110101`)를 이어 붙이는 퍼즐이 있다.
 - **이어하기 / 엔딩 수집**: 진행 상황과 찾은 엔딩은 브라우저 localStorage에만 저장됩니다. 서버도, 추적도 없습니다.
 
 ## 링크
@@ -51,6 +61,10 @@
 - 2부 인터랙티브: https://logos-rng.github.io/part2/
 - 3부 인터랙티브: https://logos-rng.github.io/part3/
 - 4부 인터랙티브: https://logos-rng.github.io/part4/
+- 5부 인터랙티브: https://logos-rng.github.io/part5/
+- 4부 통합본: https://youtu.be/ZMdVyAE2RnQ
+- 25화(티스토리): https://midnight-sf-lib.tistory.com/33
+- 29화(티스토리): https://midnight-sf-lib.tistory.com/37
 - 24화(티스토리): https://midnight-sf-lib.tistory.com/30
 - 소설 원문: https://midnight-sf-lib.tistory.com
 - 3부 통합본(티스토리): https://midnight-sf-lib.tistory.com/25
@@ -65,6 +79,8 @@
 | `part2/index.html` · `part2/style.css` · `part2/game.js` | 2부(7~12화) 게임. 같은 엔진, 별도의 저장 키 |
 | `part3/index.html` · `part3/style.css` · `part3/game.js` | 3부(13~18화) 게임. 같은 엔진, 별도의 저장 키 |
 | `part4/index.html` · `part4/style.css` · `part4/game.js` | 4부(19~24화) 게임. 같은 엔진 + 해독 입력 퍼즐, 별도의 저장 키 |
+| `part5/index.html` · `part5/style.css` · `part5/game.js` | 5부(25~30화) 게임. 같은 엔진 + 시계·이진수 퍼즐, 별도의 저장 키(`logos_rng_part5_*`) |
 | `part4/tools/playtest.py` | 4부 시나리오 정적 검증(모든 분기·엔딩 도달 확인) |
+| `part5/tools/playtest.py` | 5부 시나리오 정적 검증(모든 분기·엔딩·단서 도달 확인) |
 
 정적 파일 세 개로 동작합니다. 빌드 과정 없음.
