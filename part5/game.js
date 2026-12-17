@@ -9,6 +9,10 @@
     tistory: "https://midnight-sf-lib.tistory.com",
     tistory25: "https://midnight-sf-lib.tistory.com/33",
     tistory29: "https://midnight-sf-lib.tistory.com/37",
+    tistory30: "https://midnight-sf-lib.tistory.com/38",
+    part5blog: "https://midnight-sf-lib.tistory.com/39",
+    part5yt: "https://youtu.be/w2p3jnggLh4",
+    ep30: "https://youtube.com/shorts/gNmdKfSXdr4",
     part1: "https://youtu.be/12F-ou1x5Bs",
     part2: "https://youtu.be/ITlOYVTMgqk",
     part3: "https://youtu.be/aQgeadjppd4",
@@ -1284,6 +1288,10 @@
           "<button class=\"btn primary\" id=\"lm-start\">▶ 5부 처음부터 시작</button>" +
           (resume ? "<button class=\"btn\" id=\"lm-resume\">이어서 계속 — " + chapterOf(resumeEp).code + "</button>" : "") +
         "</div>" +
+        "<div class=\"links\">" +
+          "<a class=\"btn ghost\" href=\"" + LINKS.part5yt + "\" target=\"_blank\" rel=\"noopener\">🎞 5부 통합본 영상</a>" +
+          "<a class=\"btn ghost\" href=\"" + LINKS.part5blog + "\" target=\"_blank\" rel=\"noopener\">📖 5부 통합편</a>" +
+        "</div>" +
         "<div class=\"jump\">" +
           "<h3>장부터 시작하기</h3>" +
           "<div class=\"row\">" +
@@ -1439,7 +1447,11 @@
           "<span>엔딩 <b>" + foundEndings.length + " / " + MAX_ENDINGS + "</b></span>" +
         "</div>" +
         "<div class=\"links\">" +
-          "<a class=\"btn primary\" href=\"" + LINKS.tistory29 + "\" target=\"_blank\" rel=\"noopener\">📖 29화 읽기</a>" +
+          "<a class=\"btn primary\" href=\"" + LINKS.part5yt + "\" target=\"_blank\" rel=\"noopener\">🎞 5부 통합본</a>" +
+          "<a class=\"btn\" href=\"" + LINKS.part5blog + "\" target=\"_blank\" rel=\"noopener\">📖 5부 통합편</a>" +
+          "<a class=\"btn\" href=\"" + LINKS.tistory30 + "\" target=\"_blank\" rel=\"noopener\">📖 30화 읽기</a>" +
+          "<a class=\"btn\" href=\"" + LINKS.ep30 + "\" target=\"_blank\" rel=\"noopener\">🎬 EP.30 쇼츠</a>" +
+          "<a class=\"btn\" href=\"" + LINKS.tistory29 + "\" target=\"_blank\" rel=\"noopener\">📖 29화 읽기</a>" +
           "<a class=\"btn\" href=\"" + LINKS.tistory25 + "\" target=\"_blank\" rel=\"noopener\">📖 25화부터 읽기</a>" +
           "<a class=\"btn\" href=\"" + LINKS.game4 + "\" target=\"_blank\" rel=\"noopener\">🕹 4부 인터랙티브</a>" +
           "<a class=\"btn\" href=\"" + LINKS.game3 + "\" target=\"_blank\" rel=\"noopener\">🕹 3부 인터랙티브</a>" +
