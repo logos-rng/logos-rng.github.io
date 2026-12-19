@@ -1142,6 +1142,15 @@
 
   var state = freshState();
 
+  /* ---------- GA4 (심야 SF 도서관 · 머그게임) ---------- */
+  var GA_PART = 3;
+  var gaLastEp = 0;
+  function gaEvent(name, params) {
+    try {
+      if (typeof window.gtag === "function") window.gtag("event", name, params || {});
+    } catch (e) {}
+  }
+
   function freshState() {
     return { node: "start", trust: 50, risk: 10, clues: [] };
   }
@@ -1287,6 +1296,7 @@
 
   function renderStart() {
     state = freshState();
+    gaLastEp = 0;
     var saved = loadSave();
     var resume = saved && saved.node && saved.node !== "start" && NODES[saved.node] && !NODES[saved.node].ending ? saved : null;
     renderChapters(0);
@@ -1330,10 +1340,11 @@
     screenWrap(html, false);
 
     var startBtn = el("lm-start");
-    if (startBtn) startBtn.addEventListener("click", function () { reset(); go(START_NODE, true); });
+    if (startBtn) startBtn.addEventListener("click", function () { reset(); gaEvent("game_start", { part: GA_PART }); go(START_NODE, true); });
     var resumeBtn = el("lm-resume");
     if (resumeBtn) resumeBtn.addEventListener("click", function () {
       state = { node: resume.node, trust: resume.trust, risk: resume.risk, clues: resume.clues || [] };
+      gaEvent("game_start", { part: GA_PART });
       go(resume.node, true);
     });
     var jumps = el("lm-screen").querySelectorAll("[data-jump]");
@@ -1351,6 +1362,8 @@
   }
 
   function jumpTo(ep) {
+    gaLastEp = 0;
+    gaEvent("game_start", { part: GA_PART });
     if (ep === FIRST_EP) { reset(); go(START_NODE, true); return; }
     var j = JUMPS[ep];
     if (!j) { reset(); go(START_NODE, true); return; }
@@ -1373,14 +1386,20 @@
 
     state.node = key;
     save();
-    renderChapters(node.ep || FIRST_EP);
+    var gaEp = node.ep || FIRST_EP;
+    renderChapters(gaEp);
     renderStatus(node);
     renderClues();
     renderEndingList();
+    if (gaEp !== gaLastEp) {
+      gaLastEp = gaEp;
+      gaEvent("chapter_enter", { part: GA_PART, ep: gaEp });
+    }
 
     var inner = "";
     if (node.ending) {
       recordEnding(node.ending.id);
+      gaEvent("ending_reached", { part: GA_PART, ending_id: node.ending.id, ending_type: node.ending.type });
       inner = renderEndingInner(node);
       renderEndingList();
     } else {
@@ -1621,7 +1640,7 @@
       t = t.parentNode;
     }
     if (!t || t === document) return;
-    if (t.id === "lm-again") { reset(); go(START_NODE, true); }
+    if (t.id === "lm-again") { reset(); gaLastEp = 0; gaEvent("game_start", { part: GA_PART }); go(START_NODE, true); }
     else if (t.id === "lm-others") { renderStart(); }
     else if (t.id === "lm-share") { copyLink(); }
   }, true);
