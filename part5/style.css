@@ -81,7 +81,7 @@ a { color: var(--accent); }
 .hero p.sub b { color: #cbd5e1; font-weight: 700; }
 
 /* ---------------- layout ---------------- */
-.layout { display: grid; gap: 16px; }
+.layout { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 920px) {
   .layout { grid-template-columns: minmax(0, 1fr) 292px; align-items: start; }
   .side {
