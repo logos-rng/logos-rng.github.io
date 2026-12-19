@@ -1489,14 +1489,18 @@
 
   var BGM_SRC = "audio/stalking-sub-bass.mp3";
   var BGM_VOL = 0.78;
-  var BGM_PREF_KEY = "logos_rng_part5_bgm_v1";
+  var BGM_PREF_KEY = "logos_rng_bgm_v1";   // 시리즈 공통(1~5부)
+  var BGM_LEGACY_PREF_KEY = "logos_rng_part5_bgm_v1";   // 5부 단독 시절 키 (읽기 호환)
   var bgmEl = null;
   var bgmWanted = true;   // 사용자 의사 (켜기/끄기, localStorage에 기억)
   var bgmGestureDone = false;
 
   function loadBgmPref() {
     try {
-      if (localStorage.getItem(BGM_PREF_KEY) === "off") return false;
+      var v = localStorage.getItem(BGM_PREF_KEY);
+      if (v === "off") return false;
+      if (v === "on") return true;
+      if (localStorage.getItem(BGM_LEGACY_PREF_KEY) === "off") return false;
     } catch (e) {}
     return true;
   }
