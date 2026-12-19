@@ -40,6 +40,7 @@
 - 25장(집 작업실의 밤 · 초를 읽는 암호 퍼즐)부터: https://logos-rng.github.io/part5/?ep=25
 - 28장(주기도문 · 여덟 자리 이진수 퍼즐)부터: https://logos-rng.github.io/part5/?ep=28
 - 30장(돌아올 수 없는 선)부터: https://logos-rng.github.io/part5/?ep=30
+- BGM: 상단 `🔊 BGM` 버튼으로 켜고 끄는 자체 제작 트랙 `part5/audio/stalking-sub-bass.mp3`(2:51, 루프). '시작하기' 또는 첫 선택지 클릭 때 재생을 시작합니다(브라우저 자동재생 정책).
 
 ## 무엇이 있나
 
@@ -80,6 +81,7 @@
 | `part3/index.html` · `part3/style.css` · `part3/game.js` | 3부(13~18화) 게임. 같은 엔진, 별도의 저장 키 |
 | `part4/index.html` · `part4/style.css` · `part4/game.js` | 4부(19~24화) 게임. 같은 엔진 + 해독 입력 퍼즐, 별도의 저장 키 |
 | `part5/index.html` · `part5/style.css` · `part5/game.js` | 5부(25~30화) 게임. 같은 엔진 + 시계·이진수 퍼즐, 별도의 저장 키(`logos_rng_part5_*`) |
+| `part5/audio/stalking-sub-bass.mp3` | 5부 공식 BGM(2:51, 루프 재생, 기본 볼륨 0.38) |
 | `part4/tools/playtest.py` | 4부 시나리오 정적 검증(모든 분기·엔딩 도달 확인) |
 | `part5/tools/playtest.py` | 5부 시나리오 정적 검증(모든 분기·엔딩·단서 도달 확인) |
 
