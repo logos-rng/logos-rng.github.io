@@ -81,7 +81,7 @@
 | `part3/index.html` · `part3/style.css` · `part3/game.js` | 3부(13~18화) 게임. 같은 엔진, 별도의 저장 키 |
 | `part4/index.html` · `part4/style.css` · `part4/game.js` | 4부(19~24화) 게임. 같은 엔진 + 해독 입력 퍼즐, 별도의 저장 키 |
 | `part5/index.html` · `part5/style.css` · `part5/game.js` | 5부(25~30화) 게임. 같은 엔진 + 시계·이진수 퍼즐, 별도의 저장 키(`logos_rng_part5_*`) |
-| `part5/audio/stalking-sub-bass.mp3` | 5부 공식 BGM(2:51, 루프 재생, 기본 볼륨 0.38) |
+| `part5/audio/stalking-sub-bass.mp3` | 5부 공식 BGM(2:51, 루프 재생, 기본 볼륨 0.78) |
 | `part4/tools/playtest.py` | 4부 시나리오 정적 검증(모든 분기·엔딩 도달 확인) |
 | `part5/tools/playtest.py` | 5부 시나리오 정적 검증(모든 분기·엔딩·단서 도달 확인) |
 

@@ -1488,7 +1488,7 @@
   /* ---------- bgm ---------- */
 
   var BGM_SRC = "audio/stalking-sub-bass.mp3";
-  var BGM_VOL = 0.38;
+  var BGM_VOL = 0.78;
   var BGM_PREF_KEY = "logos_rng_part5_bgm_v1";
   var bgmEl = null;
   var bgmWanted = true;   // 사용자 의사 (켜기/끄기, localStorage에 기억)
@@ -1516,7 +1516,7 @@
     }
     bgmEl.loop = true;
     bgmEl.volume = BGM_VOL;
-    bgmEl.preload = "none";
+    bgmEl.preload = "auto";
     bgmEl.addEventListener("play", renderBgm);
     bgmEl.addEventListener("pause", renderBgm);
     bgmEl.addEventListener("ended", renderBgm);
@@ -1538,17 +1538,33 @@
     btn.setAttribute("aria-label", on ? "배경음악 끄기" : "배경음악 켜기");
   }
 
-  function bgmPlay() {
+  // 성공해야만 "첫 제스처 처리됨"으로 표시하고, 실패(iOS 자동재생 차단·아직 로드 전 등)하면 다음 터치에서 다시 시도한다.
+  function bgmPlay(onFail) {
     var a = bgm();
-    if (!a.paused) { renderBgm(); return; }
+    if (!a.paused) { bgmGestureDone = true; renderBgm(); return; }
     var p;
-    try { p = a.play(); } catch (e) { renderBgm(); return; }
+    try { p = a.play(); } catch (e) {
+      bgmGestureDone = false;
+      renderBgm();
+      if (typeof onFail === "function") onFail(e);
+      return;
+    }
     if (p && typeof p.then === "function") {
-      p.then(renderBgm, function () { renderBgm(); });
+      p.then(function () {
+        bgmGestureDone = true;
+        renderBgm();
+      }, function (err) {
+        bgmGestureDone = false;
+        renderBgm();
+        if (typeof onFail === "function") onFail(err);
+      });
+    } else {
+      bgmGestureDone = true;
+      renderBgm();
     }
   }
 
-  function bgmToggle() {
+  function bgmToggle(fromButton) {
     if (bgmPlaying()) {
       bgmWanted = false;
       saveBgmPref(false);
@@ -1557,14 +1573,13 @@
     } else {
       bgmWanted = true;
       saveBgmPref(true);
-      bgmPlay();
+      bgmPlay(fromButton ? function () { toast("브라우저에서 소리를 허용해 주세요"); } : null);
     }
   }
 
   // 자동재생 정책: 페이지를 여는 순간이 아니라, 첫 사용자 제스처(시작하기·선택지 클릭·키 입력) 때 재생을 시작한다.
   function bgmFirstGesture() {
     if (bgmGestureDone) return;
-    bgmGestureDone = true;
     if (!bgmWanted) return;
     bgmPlay();
   }
@@ -1576,8 +1591,7 @@
     var btn = el("lm-bgm-btn");
     if (btn) btn.addEventListener("click", function (ev) {
       ev.preventDefault();
-      bgmGestureDone = true;
-      bgmToggle();
+      bgmToggle(true);
     });
 
     document.addEventListener("click", function (ev) {
