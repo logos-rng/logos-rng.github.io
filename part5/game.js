@@ -1535,6 +1535,7 @@
     btn.setAttribute("aria-pressed", on ? "true" : "false");
     btn.textContent = on ? "🔊 BGM" : "🔇 BGM 꺼짐";
     btn.title = on ? "배경음악 끄기" : "배경음악 켜기";
+    btn.setAttribute("aria-label", on ? "배경음악 끄기" : "배경음악 켜기");
   }
 
   function bgmPlay() {
