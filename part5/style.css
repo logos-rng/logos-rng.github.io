@@ -100,8 +100,10 @@ a { color: var(--accent); }
   border-radius: var(--radius);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
   overflow: hidden;
+  overflow: clip;
 }
 .bar {
+  position: sticky; top: 0; z-index: 20;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -109,7 +111,9 @@ a { color: var(--accent); }
   flex-wrap: wrap;
   padding: 11px 14px;
   border-bottom: 1px solid var(--line);
-  background: rgba(7, 11, 20, 0.55);
+  background: rgba(7, 11, 20, 0.92);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
 }
 .brand {
   display: flex; align-items: center; gap: 8px;
@@ -129,6 +133,29 @@ a { color: var(--accent); }
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 10.5px; letter-spacing: 0.12em; color: var(--faint);
   text-transform: uppercase;
+}
+.bar-right { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+.bgm-btn {
+  -webkit-appearance: none; appearance: none;
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  background: rgba(15, 23, 42, 0.72);
+  color: var(--faint);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em;
+  line-height: 1.5;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color .2s, border-color .2s, background .2s, box-shadow .2s;
+}
+.bgm-btn:hover { color: var(--text); border-color: #3f5a8a; }
+.bgm-btn.on {
+  color: var(--green);
+  border-color: rgba(52, 211, 153, 0.45);
+  background: rgba(6, 78, 59, 0.28);
+  box-shadow: 0 0 14px rgba(52, 211, 153, 0.14);
 }
 
 /* ---------------- chapter rail ---------------- */

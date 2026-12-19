@@ -1485,6 +1485,114 @@
     } else fallback();
   }
 
+  /* ---------- bgm ---------- */
+
+  var BGM_SRC = "audio/stalking-sub-bass.mp3";
+  var BGM_VOL = 0.38;
+  var BGM_PREF_KEY = "logos_rng_part5_bgm_v1";
+  var bgmEl = null;
+  var bgmWanted = true;   // 사용자 의사 (켜기/끄기, localStorage에 기억)
+  var bgmGestureDone = false;
+
+  function loadBgmPref() {
+    try {
+      if (localStorage.getItem(BGM_PREF_KEY) === "off") return false;
+    } catch (e) {}
+    return true;
+  }
+
+  function saveBgmPref(on) {
+    try { localStorage.setItem(BGM_PREF_KEY, on ? "on" : "off"); } catch (e) {}
+  }
+
+  function bgm() {
+    if (bgmEl) return bgmEl;
+    bgmEl = document.getElementById("lm-bgm");
+    if (!bgmEl) {
+      bgmEl = document.createElement("audio");
+      bgmEl.id = "lm-bgm";
+      bgmEl.src = BGM_SRC;
+      document.body.appendChild(bgmEl);
+    }
+    bgmEl.loop = true;
+    bgmEl.volume = BGM_VOL;
+    bgmEl.preload = "none";
+    bgmEl.addEventListener("play", renderBgm);
+    bgmEl.addEventListener("pause", renderBgm);
+    bgmEl.addEventListener("ended", renderBgm);
+    return bgmEl;
+  }
+
+  function bgmPlaying() {
+    return !!(bgmEl && !bgmEl.paused && !bgmEl.ended);
+  }
+
+  function renderBgm() {
+    var btn = el("lm-bgm-btn");
+    if (!btn) return;
+    var on = bgmPlaying();
+    if (on) btn.classList.add("on"); else btn.classList.remove("on");
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    btn.textContent = on ? "🔊 BGM" : "🔇 BGM 꺼짐";
+    btn.title = on ? "배경음악 끄기" : "배경음악 켜기";
+  }
+
+  function bgmPlay() {
+    var a = bgm();
+    if (!a.paused) { renderBgm(); return; }
+    var p;
+    try { p = a.play(); } catch (e) { renderBgm(); return; }
+    if (p && typeof p.then === "function") {
+      p.then(renderBgm, function () { renderBgm(); });
+    }
+  }
+
+  function bgmToggle() {
+    if (bgmPlaying()) {
+      bgmWanted = false;
+      saveBgmPref(false);
+      if (bgmEl) bgmEl.pause();
+      renderBgm();
+    } else {
+      bgmWanted = true;
+      saveBgmPref(true);
+      bgmPlay();
+    }
+  }
+
+  // 자동재생 정책: 페이지를 여는 순간이 아니라, 첫 사용자 제스처(시작하기·선택지 클릭·키 입력) 때 재생을 시작한다.
+  function bgmFirstGesture() {
+    if (bgmGestureDone) return;
+    bgmGestureDone = true;
+    if (!bgmWanted) return;
+    bgmPlay();
+  }
+
+  function initBgm() {
+    bgmWanted = loadBgmPref();
+    renderBgm();
+
+    var btn = el("lm-bgm-btn");
+    if (btn) btn.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      bgmGestureDone = true;
+      bgmToggle();
+    });
+
+    document.addEventListener("click", function (ev) {
+      var t = ev.target;
+      if (t && t.id === "lm-bgm-btn") return;
+      bgmFirstGesture();
+    }, true);
+
+    document.addEventListener("keydown", function (ev) {
+      if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+      var tag = (ev.target && ev.target.tagName) || "";
+      if (tag === "INPUT" || tag === "TEXTAREA") return;
+      if (document.getElementById("lm-bgm-btn")) bgmFirstGesture();
+    }, true);
+  }
+
   /* ---------- keys ---------- */
 
   document.addEventListener("keydown", function (ev) {
@@ -1515,6 +1623,7 @@
 
   function boot() {
     renderEndingList();
+    initBgm();
 
     var epParam = null;
     try { epParam = new URLSearchParams(location.search).get("ep"); } catch (err) {}
@@ -1531,6 +1640,13 @@
       NODES: NODES, CLUES: CLUES, CHAPTERS: CHAPTERS, ENDING_LIST: ENDING_LIST,
       JUMPS: JUMPS, START_NODE: START_NODE, FIRST_EP: FIRST_EP,
       MAX_CLUES: MAX_CLUES, MAX_ENDINGS: MAX_ENDINGS,
+      bgm: function () {
+        return {
+          playing: bgmPlaying(), wanted: bgmWanted,
+          volume: bgmEl ? bgmEl.volume : null, loop: bgmEl ? bgmEl.loop : null,
+          src: bgmEl ? (bgmEl.currentSrc || bgmEl.src) : ""
+        };
+      },
       current: function () { return { node: state.node, trust: state.trust, risk: state.risk, clues: state.clues.slice(), endings: foundEndings.slice() }; }
     };
   }
