@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>part6 mobile preview</title>
+<style>
+body{background:#222;color:#ddd;font-family:monospace;margin:0}
+iframe{border:1px solid #555;background:#000}
+.row{display:flex;gap:16px;padding:12px;flex-wrap:wrap}
+pre{margin:8px 12px;font-size:12px;white-space:pre-wrap}
+</style></head>
+<body>
+<div class="row">
+<iframe id="f1" src="part6/" width="390" height="844"></iframe>
+<iframe id="f2" src="part6/?ep=34" width="390" height="844"></iframe>
+<iframe id="f3" src="part6/?ep=31" width="360" height="800"></iframe>
+</div>
+<pre id="out">loading…</pre>
+<script>
+window.addEventListener('load', function () {
+  setTimeout(function () {
+    var res = {};
+    ['f1', 'f2', 'f3'].forEach(function (id) {
+      var f = document.getElementById(id);
+      var d = f.contentDocument;
+      var w = f.contentWindow;
+      res[id] = {
+        innerWidth: w.innerWidth,
+        scrollWidth: d.documentElement.scrollWidth,
+        clientWidth: d.documentElement.clientWidth,
+        scrollHeight: d.documentElement.scrollHeight,
+        overflowX: d.documentElement.scrollWidth > w.innerWidth,
+        choices: d.querySelectorAll('.choice').length,
+        imgs: Array.prototype.map.call(d.images, function (i) { return i.naturalWidth; })
+      };
+    });
+    document.getElementById('out').textContent = JSON.stringify(res, null, 1);
+    document.title = 'READY ' + JSON.stringify(res);
+  }, 2500);
+});
+</script>
+</body></html>
