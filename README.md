@@ -47,6 +47,7 @@
 《로고스의 난수》 6부 **'이어진 입'** (EP.31 ~ EP.35) — 시리즈 최종장. 5장 · 장면 70 · 단서 34종 · 엔딩 7종(정사 1 · 히든 3 · 배드 3).
 
 - 플레이: https://logos-rng.github.io/part6/
+- 6부 통합본 영상(13:19): https://youtu.be/cyTE6ZfsCmg
 - 31장(내부의 균열)부터: https://logos-rng.github.io/part6/?ep=31
 - 34장(꺼진 기계 · 난수 첫 코드 잠금 퍼즐)부터: https://logos-rng.github.io/part6/?ep=34
 - 35장(이어진 입 · 완결)부터: https://logos-rng.github.io/part6/?ep=35
@@ -78,6 +79,7 @@
 - 5부 인터랙티브: https://logos-rng.github.io/part5/
 - 6부 인터랙티브: https://logos-rng.github.io/part6/
 - 5부 통합본: https://youtu.be/w2p3jnggLh4
+- 6부 통합본: https://youtu.be/cyTE6ZfsCmg
 - 4부 통합본: https://youtu.be/ZMdVyAE2RnQ
 - 6부 31화(티스토리): https://midnight-sf-lib.tistory.com/40
 - 6부 35화(티스토리): https://midnight-sf-lib.tistory.com/46
