@@ -48,6 +48,7 @@
 
 - 플레이: https://logos-rng.github.io/part6/
 - 6부 통합본 영상(13:19): https://youtu.be/cyTE6ZfsCmg
+- 6부 통합편(티스토리 · 요약+머그게임): https://midnight-sf-lib.tistory.com/47
 - 31장(내부의 균열)부터: https://logos-rng.github.io/part6/?ep=31
 - 34장(꺼진 기계 · 난수 첫 코드 잠금 퍼즐)부터: https://logos-rng.github.io/part6/?ep=34
 - 35장(이어진 입 · 완결)부터: https://logos-rng.github.io/part6/?ep=35
@@ -80,6 +81,7 @@
 - 6부 인터랙티브: https://logos-rng.github.io/part6/
 - 5부 통합본: https://youtu.be/w2p3jnggLh4
 - 6부 통합본: https://youtu.be/cyTE6ZfsCmg
+- 6부 통합편(티스토리): https://midnight-sf-lib.tistory.com/47
 - 4부 통합본: https://youtu.be/ZMdVyAE2RnQ
 - 6부 31화(티스토리): https://midnight-sf-lib.tistory.com/40
 - 6부 35화(티스토리): https://midnight-sf-lib.tistory.com/46
@@ -103,7 +105,7 @@
 | `part5/audio/stalking-sub-bass.mp3` | 1~5부 공통 BGM(2:51, 루프 재생, 기본 볼륨 0.78). 1부는 `part5/audio/…`, 2~5부는 `../part5/audio/…`로 연결 |
 | `part6/index.html` · `part6/style.css` · `part6/game.js` | 6부(31~35화 · 완결) 게임. 같은 엔진 + 잠금장치 퍼즐, 별도의 저장 키(`logos_rng_part6_*`) |
 | `part6/audio/stalking-sub-bass.mp3` | 6부 BGM(1~5부와 같은 공용 트랙, 2:51 루프, 기본 볼륨 0.78) |
-| `part6/img/` | 6부 챕터 스틸컷 5장 + 표지(`cover.jpg`, 1280×720 JPEG) |
+| `part6/img/` | 6부 챕터 스틸컷 5장 + 표지(`cover.jpg`, 1280×720 JPEG) + 티스토리 통합편 표지(`book-thumb.jpg`) |
 | `part4/tools/playtest.py` | 4부 시나리오 정적 검증(모든 분기·엔딩 도달 확인) |
 | `part5/tools/playtest.py` | 5부 시나리오 정적 검증(모든 분기·엔딩·단서 도달 확인) |
 | `part6/tools/playtest.py` | 6부 시나리오 정적 검증(모든 분기·엔딩·단서 도달 확인) |

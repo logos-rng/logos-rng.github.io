@@ -23,6 +23,7 @@
     part4: "https://youtu.be/ZMdVyAE2RnQ",
     part5: "https://youtu.be/w2p3jnggLh4",
     part6: "https://youtu.be/cyTE6ZfsCmg",
+    part6blog: "https://midnight-sf-lib.tistory.com/47",
     game1: "../",
     game2: "../part2/",
     game3: "../part3/",
@@ -1254,6 +1255,7 @@
           "<a class=\"btn ghost\" href=\"" + LINKS.e31 + "\" target=\"_blank\" rel=\"noopener\">📖 31화부터 읽기</a>" +
           "<a class=\"btn ghost\" href=\"" + LINKS.e35 + "\" target=\"_blank\" rel=\"noopener\">📖 35화 이어진 입</a>" +
           "<a class=\"btn ghost\" href=\"" + LINKS.part6 + "\" target=\"_blank\" rel=\"noopener\">🎞 6부 통합본 영상</a>" +
+          "<a class=\"btn ghost\" href=\"" + LINKS.part6blog + "\" target=\"_blank\" rel=\"noopener\">📖 6부 통합편</a>" +
         "</div>" +
         "<div class=\"jump\">" +
           "<h3>장부터 시작하기</h3>" +
@@ -1419,6 +1421,7 @@
         "</div>" +
         "<div class=\"links\">" +
           "<a class=\"btn primary\" href=\"" + LINKS.part6 + "\" target=\"_blank\" rel=\"noopener\">🎞 6부 통합본</a>" +
+          "<a class=\"btn\" href=\"" + LINKS.part6blog + "\" target=\"_blank\" rel=\"noopener\">📖 6부 통합편</a>" +
           "<a class=\"btn\" href=\"" + LINKS.e35 + "\" target=\"_blank\" rel=\"noopener\">📖 35화 이어진 입</a>" +
           "<a class=\"btn\" href=\"" + LINKS.s35 + "\" target=\"_blank\" rel=\"noopener\">🎬 EP.35 쇼츠</a>" +
           "<a class=\"btn\" href=\"" + LINKS.e31 + "\" target=\"_blank\" rel=\"noopener\">📖 31화 내부의 균열</a>" +
